@@ -1,0 +1,17 @@
+# Copy this file to config.yaml and fill in your real API keys.
+# Never commit config.yaml to version control.
+
+gemini:
+  api_key: "YOUR_GEMINI_API_KEY"
+  model: "gemini-4-hydrogen"
+  temperature: 0.2
+  max_tool_calls_per_turn: 10
+
+calcom:
+  api_key: "cal_live_YOUR_CALCOM_API_KEY"
+  base_url: "https://api.cal.com/v2"
+  timeout_seconds: 20.0
+
+app:
+  default_timezone: "Europe/Helsinki"
+  debug: true

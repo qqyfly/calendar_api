@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "calendar-api"
+version = "0.1.0"
+description = "Gemini-powered Chatbot for interacting with Cal.com API v2"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Pierre Qi", email = "qiqinyuan@gmail.com" },
+]
+dependencies = [
+    "google-genai>=1.0.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.7.0",
+    "PyYAML>=6.0.1",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+cal-chat = "calendar_api.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/calendar_api"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
